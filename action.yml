@@ -38,6 +38,8 @@ runs:
   steps:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
     - name: Download slack-notifier-cli
       run: |
         # Detect architecture
@@ -58,6 +60,7 @@ runs:
     - name: Run slack notifier cli
       id: slack-notifier
       env:
+        FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
         PUBLISH_SLACK_JOB_TYPE: ${{ inputs.job-type }}
         PUBLISH_SLACK_JOB_STATUS: ${{ inputs.job-status }}
         PUBLISH_SLACK_SERVICE_NAME: ${{ inputs.service-name }}
@@ -71,7 +74,7 @@ runs:
         else
           EXIT_CODE=$?
           echo "SLACK_NOTIFICATION_RESULT=failed" >> "$GITHUB_OUTPUT"
-          if [ "${{ inputs.fail-on-error }}" = "true" ]; then
+          if [ "${FAIL_ON_ERROR}" = "true" ]; then
             echo "::error::Slack notification failed (exit code $EXIT_CODE)"
             exit $EXIT_CODE
           else
