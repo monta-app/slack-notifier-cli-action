@@ -42,7 +42,6 @@ runs:
         persist-credentials: false
     - name: Download slack-notifier-cli
       run: |
-        # Detect architecture
         ARCH=$(uname -m)
         if [ "$ARCH" = "x86_64" ]; then
           BINARY_NAME="slack-notifier-cli-X64"
