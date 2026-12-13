@@ -4,9 +4,6 @@ metadata:
   # Name of the project
   name: slack-notifier-cli-action
   description: N/A
-  # Specifies the directory of the docs
-  annotations:
-    backstage.io/techdocs-ref: dir:.
   # TODO: Please set the service tier manually,
   # See notion page for more info: https://www.notion.so/montaapp/Service-Tiers-035d974e192d496a962f409bc0808a53?pvs=4
   labels:
